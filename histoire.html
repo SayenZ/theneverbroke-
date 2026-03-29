@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEMURI — Notre Histoire</title>
+  <meta name="description" content="L'histoire de Nemuri : née d'une crise personnelle, portée par la science et les rituels japonais. Valentin Klein, biologiste de formation." />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ── Page Header ─────────────────────────── */
+    .page-header {
+      padding: 140px 0 80px;
+      background: var(--cream);
+    }
+
+    .page-header-inner {
+      max-width: 700px;
+    }
+
+    .page-header h1 { margin-bottom: 1.5rem; }
+    .page-header .lead {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-style: italic;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    /* ── Story ───────────────────────────────── */
+    .story-section {
+      padding: 7rem 0;
+      background: var(--white);
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 6rem;
+      align-items: start;
+    }
+
+    .story-sidebar {
+      position: sticky;
+      top: 100px;
+    }
+
+    .founder-visual {
+      width: 100%;
+      aspect-ratio: 3/4;
+      background: linear-gradient(135deg, #C4B89F 0%, #A89070 100%);
+      border-radius: var(--radius);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .founder-visual::before {
+      content: 'V K';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -60%);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 5rem;
+      color: rgba(26,37,53,0.12);
+      letter-spacing: 0.3em;
+    }
+
+    .founder-caption {
+      background: linear-gradient(transparent, rgba(26,37,53,0.7));
+      padding: 2rem;
+      width: 100%;
+    }
+
+    .founder-caption .name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      color: var(--cream);
+      display: block;
+    }
+
+    .founder-caption .title {
+      font-size: 0.75rem;
+      color: rgba(244,239,230,0.6);
+      letter-spacing: 0.1em;
+    }
+
+    .story-quotes {
+      margin-top: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .story-quote-mini {
+      background: var(--cream);
+      border-left: 2px solid var(--brown-light);
+      padding: 1rem 1.5rem;
+      border-radius: 0 var(--radius) var(--radius) 0;
+    }
+
+    .story-quote-mini p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.95rem;
+      font-style: italic;
+      color: var(--navy);
+      margin: 0;
+    }
+
+    /* Story content */
+    .story-content {
+      display: flex;
+      flex-direction: column;
+      gap: 3rem;
+    }
+
+    .story-chapter {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .chapter-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.85rem;
+      color: var(--brown);
+      letter-spacing: 0.2em;
+    }
+
+    .story-chapter h3 { font-size: 1.6rem; }
+    .story-chapter p { font-size: 0.95rem; line-height: 1.9; }
+
+    .story-highlight {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+    }
+
+    .story-highlight blockquote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-style: italic;
+      color: var(--navy);
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    /* ── Values ─────────────────────────────── */
+    .values-section {
+      padding: 7rem 0;
+      background: var(--cream);
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 4rem;
+    }
+
+    .value-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+    }
+
+    .value-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem;
+      color: rgba(26,37,53,0.1);
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+
+    .value-card h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      color: var(--navy);
+      margin-bottom: 0.5rem;
+    }
+
+    .value-card p { font-size: 0.88rem; line-height: 1.8; }
+
+    /* ── Japan ───────────────────────────────── */
+    .japan-section {
+      padding: 7rem 0;
+      background: var(--navy);
+      color: var(--cream);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .japan-section::before {
+      content: '日本';
+      position: absolute;
+      right: -2rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: 'Hiragino Mincho ProN','Yu Mincho',serif;
+      font-size: 18rem;
+      color: rgba(244,239,230,0.03);
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .japan-section h2 { color: var(--cream); }
+    .japan-section .section-header p { color: rgba(244,239,230,0.6); }
+
+    .japan-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      margin-top: 5rem;
+    }
+
+    .japan-text p {
+      color: rgba(244,239,230,0.65);
+      font-size: 0.95rem;
+      line-height: 1.9;
+      margin-bottom: 1rem;
+    }
+
+    .japan-concepts {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .concept {
+      background: rgba(244,239,230,0.05);
+      border: 1px solid rgba(244,239,230,0.1);
+      border-radius: var(--radius);
+      padding: 1.5rem 2rem;
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .concept-jp {
+      font-family: 'Hiragino Mincho ProN','Yu Mincho',serif;
+      font-size: 1.8rem;
+      color: rgba(244,239,230,0.5);
+      text-align: center;
+    }
+
+    .concept-text strong {
+      display: block;
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      color: var(--cream);
+      margin-bottom: 0.2rem;
+    }
+
+    .concept-text span {
+      font-size: 0.78rem;
+      color: rgba(244,239,230,0.5);
+    }
+
+    /* ── Mission ─────────────────────────────── */
+    .mission-section {
+      padding: 7rem 0;
+      background: var(--cream);
+    }
+
+    .mission-center {
+      max-width: 720px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .mission-center h2 { margin-bottom: 1.5rem; }
+    .mission-center p { font-size: 1.05rem; line-height: 1.9; margin-bottom: 1.5rem; }
+
+    .mission-quote {
+      margin: 3rem 0;
+      padding: 2.5rem;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .mission-quote blockquote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-style: italic;
+      color: var(--navy);
+      line-height: 1.6;
+      margin: 0 0 1rem;
+    }
+
+    .mission-quote cite {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      letter-spacing: 0.1em;
+    }
+
+    /* ── CTA ─────────────────────────────────── */
+    .story-cta {
+      padding: 7rem 0;
+      background: linear-gradient(135deg, #1A2535 0%, #2D4A6B 100%);
+      text-align: center;
+    }
+
+    .story-cta h2 { color: var(--cream); }
+    .story-cta p  { color: rgba(244,239,230,0.6); margin: 1rem 0 2.5rem; }
+
+    @media (max-width: 900px) {
+      .story-grid { grid-template-columns: 1fr; }
+      .story-sidebar { position: static; }
+      .values-grid { grid-template-columns: 1fr 1fr; }
+      .japan-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .values-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Navigation ─────────────────────────────── -->
+<nav>
+  <a href="index.html" class="nav-logo">
+    NEMURI
+    <span>夜の静けさへ</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="produit.html">Produit</a></li>
+    <li><a href="science.html">La Science</a></li>
+    <li><a href="histoire.html">Notre Histoire</a></li>
+    <li><a href="produit.html#commander" class="nav-cta">Commander</a></li>
+  </ul>
+  <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- ── Page Header ────────────────────────────── -->
+<section class="page-header">
+  <div class="container">
+    <div class="page-header-inner">
+      <p class="tag" style="margin-bottom:1rem; display:block;">Notre histoire</p>
+      <div class="divider"></div>
+      <h1>Né d'une crise.<br>Construit par la science.</h1>
+      <p class="lead">"Ce projet n'est pas né d'une idée marketing, mais d'un vécu, d'une quête : celle d'une santé durable, simple, naturelle et alignée avec soi-même."</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── Story ──────────────────────────────────── -->
+<section class="story-section">
+  <div class="container">
+    <div class="story-grid">
+      <div class="story-sidebar">
+        <div class="founder-visual">
+          <div class="founder-caption">
+            <span class="name">Valentin Klein</span>
+            <span class="title">Fondateur · Biologiste de formation</span>
+          </div>
+        </div>
+        <div class="story-quotes">
+          <div class="story-quote-mini">
+            <p>"Le bien-être ne se limite pas à ce qu'on mange ou à la manière dont on s'entraîne."</p>
+          </div>
+          <div class="story-quote-mini">
+            <p>"Chaque formule vise à préserver la santé sur le long terme, à vieillir en pleine vitalité."</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="story-content">
+        <div class="story-chapter">
+          <span class="chapter-num">Chapitre 01 — Janvier 2024</span>
+          <h3>Quand le corps dit stop</h3>
+          <p>En janvier 2024, ma vie a pris un tournant inattendu. Alors que je pensais mener une vie saine — sport régulier, alimentation équilibrée, prise de muscle — mon corps a fini par dire stop.</p>
+          <p>Du jour au lendemain, j'ai commencé à enchaîner les <strong>migraines</strong>, les <strong>problèmes ORL</strong> et une <strong>fatigue extrême</strong> qui ne me quittait plus. Je me sentais vidé, comme si toute mon énergie m'échappait malgré mes efforts constants.</p>
+        </div>
+
+        <div class="story-highlight">
+          <blockquote>"Ce choc m'a obligé à tout remettre en question. Je croyais avoir trouvé l'équilibre à travers la nutrition et le sport, mais j'ai compris que le bien-être ne se limite pas à ce qu'on mange ou à la manière dont on s'entraîne. Mon corps m'envoyait un message clair : il manquait quelque chose d'essentiel."</blockquote>
+        </div>
+
+        <div class="story-chapter">
+          <span class="chapter-num">Chapitre 02 — La formation</span>
+          <h3>Une conscience de la santé profondément ancrée</h3>
+          <p>Ce rapport à la santé n'est pas venu de nulle part. Je suis <strong>biologiste de formation</strong>, j'ai travaillé en recherche médicale sur les maladies auto-immunes, et j'ai grandi dans une famille où la santé a toujours été une préoccupation centrale.</p>
+          <p>Cette double culture — <strong>la rigueur scientifique française</strong> et <strong>l'expérience personnelle</strong> — m'a donné les outils pour comprendre ce qui manquait dans les formules existantes, et la détermination pour en concevoir une meilleure.</p>
+        </div>
+
+        <div class="story-chapter">
+          <span class="chapter-num">Chapitre 03 — La révélation</span>
+          <h3>Ce que j'ai trouvé au Japon</h3>
+          <p>C'est en explorant la philosophie japonaise de la santé que tout s'est mis en place. Au Japon, la longévité n'est pas un objectif mais une conséquence. Les Japonais ne cherchent pas à "vivre longtemps" — ils cherchent à <strong>bien vieillir</strong>, à maintenir la vitalité, la clarté mentale, la fluidité du corps.</p>
+          <p>Cette approche, profondément différente de l'obsession occidentale de la performance, m'a révélé que le sommeil — cette fenêtre de récupération nocturne — était le levier le plus sous-estimé de la santé.</p>
+        </div>
+
+        <div class="story-chapter">
+          <span class="chapter-num">Chapitre 04 — La création de Nemuri</span>
+          <h3>La formule que j'aurais voulu trouver</h3>
+          <p>J'ai passé des mois à étudier la littérature scientifique sur le sommeil, le stress et les neurotransmetteurs. J'ai analysé des dizaines de produits existants. Et j'ai réalisé qu'il manquait une formule qui combine rigueur scientifique et philosophie de la longévité.</p>
+          <p>Nemuri, c'est la formule que j'aurais voulu trouver quand j'en avais besoin. Conçue sur 5 actifs complémentaires, en 3 étapes d'action, sans mélatonine, sans compromis.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Values ─────────────────────────────────── -->
+<section class="values-section">
+  <div class="container">
+    <div class="section-header">
+      <p class="tag">Ce en quoi nous croyons</p>
+      <div class="divider divider-center"></div>
+      <h2>Nos valeurs</h2>
+    </div>
+    <div class="values-grid">
+      <div class="value-card">
+        <div class="value-number">01</div>
+        <h4>La science avant tout</h4>
+        <p>Chaque ingrédient est justifié par des études cliniques. Chaque dose est choisie pour son efficacité prouvée. Pas de marketing, pas d'effets de mode.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-number">02</div>
+        <h4>La transparence totale</h4>
+        <p>Vous savez exactement ce que vous ingérez, pourquoi, et comment ça fonctionne. Aucune "formule secrète" chez Nemuri — tout est expliqué.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-number">03</div>
+        <h4>La longévité, pas la performance</h4>
+        <p>Nemuri ne cherche pas à vous "doper" pour dormir. Il cherche à rétablir votre équilibre naturel pour que votre corps retrouve sa propre capacité à récupérer.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-number">04</div>
+        <h4>Zéro dépendance</h4>
+        <p>Aucun de nos actifs ne crée d'accoutumance. La philosophie Nemuri, c'est de vous aider à ne plus en avoir besoin — pas de vous y attacher.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-number">05</div>
+        <h4>L'inspiration japonaise</h4>
+        <p>Le Japon nous apprend que la santé est un art, pas une urgence. Cette philosophie de l'équilibre et de la patience guide chacun de nos choix de formulation.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-number">06</div>
+        <h4>La santé sur le long terme</h4>
+        <p>Chaque formule que nous concevons vise à préserver la santé sur le long terme, à soutenir le corps sans l'agresser, à offrir la possibilité de vieillir en pleine vitalité.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Japan ───────────────────────────────────── -->
+<section class="japan-section">
+  <div class="container">
+    <div class="section-header">
+      <p class="tag" style="color:var(--brown-light)">L'inspiration</p>
+      <div class="divider divider-center"></div>
+      <h2>La philosophie japonaise<br>du bien vieillir</h2>
+      <p>Au Japon, on ne vit pas longtemps par hasard. C'est la conséquence de pratiques millénaires que la science moderne commence seulement à comprendre.</p>
+    </div>
+    <div class="japan-grid">
+      <div class="japan-text">
+        <p>Dans nos sociétés occidentales modernes, tout va vite. Nous travaillons beaucoup, consommons vite, dormons mal, et confondons souvent activité et vitalité.</p>
+        <p>Pourtant, plus on lit la science, plus on constate que la longévité n'est pas une question de chance, mais une conséquence logique de choix répétés.</p>
+        <p>Au Japon, j'ai découvert une autre approche du temps. Là-bas, on ne parle pas de "vivre longtemps" comme d'un objectif, mais de "bien vieillir" comme d'un art. La différence est subtile mais essentielle : la durée de vie n'est qu'une donnée quantitative. La qualité de vie, elle, dépend de l'équilibre.</p>
+        <p>C'est cette philosophie — entre mouvement et repos, discipline et lâcher-prise, ambition et simplicité — qui a inspiré Nemuri de sa conception à son nom.</p>
+      </div>
+      <div class="japan-concepts">
+        <div class="concept">
+          <div class="concept-jp">眠</div>
+          <div class="concept-text">
+            <strong>NEMURI (眠り)</strong>
+            <span>Le sommeil réparateur. La renaissance nocturne de l'esprit.</span>
+          </div>
+        </div>
+        <div class="concept">
+          <div class="concept-jp">静</div>
+          <div class="concept-text">
+            <strong>SHIZUKESA (静けさ)</strong>
+            <span>La tranquillité. L'état de calme profond avant le repos.</span>
+          </div>
+        </div>
+        <div class="concept">
+          <div class="concept-jp">間</div>
+          <div class="concept-text">
+            <strong>MA (間)</strong>
+            <span>L'espace entre. Le silence qui précède, nécessaire au sommeil.</span>
+          </div>
+        </div>
+        <div class="concept">
+          <div class="concept-jp">力</div>
+          <div class="concept-text">
+            <strong>CHIKARA (力)</strong>
+            <span>La force. Celle qui naît du repos. "静けさは力になる"</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Mission ────────────────────────────────── -->
+<section class="mission-section">
+  <div class="container">
+    <div class="mission-center">
+      <p class="tag" style="margin-bottom:1rem; display:block;">Notre mission</p>
+      <div class="divider divider-center"></div>
+      <h2>Préserver la santé<br>sur le long terme</h2>
+      <p>Chaque formule que nous concevons vise à soutenir le corps sans l'agresser, et à offrir à chacun la possibilité de vieillir en pleine vitalité — sans dépendre de traitements à vie.</p>
+      <div class="mission-quote">
+        <blockquote>"Ce projet n'est pas né d'une idée marketing, mais d'un vécu, d'une quête : celle d'une santé durable, simple, naturelle et alignée avec soi-même."</blockquote>
+        <cite>— Valentin Klein, fondateur de Nemuri</cite>
+      </div>
+      <p>Nemuri n'est pas une marque de suppléments. C'est une conviction : que le sommeil est la base de tout, que la science peut s'inspirer de la sagesse ancestrale, et que chacun mérite de vraiment récupérer.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ────────────────────────────────────── -->
+<section class="story-cta">
+  <div class="container">
+    <p class="tag" style="color:var(--brown-light); margin-bottom:1rem; display:block;">Rejoindre l'aventure</p>
+    <h2>La science. La nature.<br>Le sommeil que vous méritez.</h2>
+    <p>Commencez votre cure et ressentez la différence dès les premiers jours.</p>
+    <a href="produit.html#commander" class="btn btn-brown" style="font-size:0.85rem; padding:1rem 2.5rem;">Commander NEMURI — 49,90 €</a>
+    <p style="margin-top:3rem; font-family:'Hiragino Mincho ProN','Yu Mincho',serif; font-size:1rem; color:rgba(244,239,230,0.3); letter-spacing:0.3em;">眠りは、心の再生。</p>
+    <p style="font-size:0.72rem; color:rgba(244,239,230,0.2); margin-top:0.3rem; letter-spacing:0.12em;">Le sommeil est la renaissance de l'esprit.</p>
+  </div>
+</section>
+
+<!-- ── Footer ─────────────────────────────────── -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">NEMURI</div>
+        <p style="margin-top:1rem; max-width:300px;">Compléments alimentaires inspirés des rituels japonais, formulés à partir de la science.</p>
+      </div>
+      <div>
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="produit.html">Le produit</a></li>
+          <li><a href="science.html">La science</a></li>
+          <li><a href="histoire.html">Notre histoire</a></li>
+          <li><a href="produit.html#commander">Commander</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Informations</h4>
+        <ul>
+          <li><a href="#">Mentions légales</a></li>
+          <li><a href="#">CGV</a></li>
+          <li><a href="#">Confidentialité</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Nemuri. Tous droits réservés.</span>
+      <span class="jp" style="font-size:0.75rem; color:rgba(244,239,230,0.25);">夜の静けさへ</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

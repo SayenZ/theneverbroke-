@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEMURI — Page Produit</title>
+  <meta name="description" content="NEMURI — 60 gélules végétales. Formule sommeil & stress sans mélatonine, sans dépendance. L-Théanine, Magnésium, Reishi, Ashwagandha, B6." />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ── Product Hero ─────────────────────────── */
+    .product-hero {
+      padding-top: 100px;
+      padding-bottom: 5rem;
+      background: var(--cream);
+    }
+
+    .product-hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: start;
+    }
+
+    /* Left: large bottle */
+    .product-visual {
+      position: sticky;
+      top: 100px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .big-bottle {
+      width: 220px;
+      height: 360px;
+      background: linear-gradient(160deg, #3A2E20 0%, #1E1208 60%, #0F0804 100%);
+      border-radius: 18px 18px 24px 24px;
+      position: relative;
+      box-shadow:
+        12px 20px 60px rgba(0,0,0,0.3),
+        inset -4px 0 24px rgba(255,255,255,0.03),
+        inset 4px 0 12px rgba(255,255,255,0.02);
+    }
+
+    .big-bottle-cap {
+      position: absolute;
+      top: -24px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 64px;
+      height: 28px;
+      background: linear-gradient(160deg, #2A2018, #120C04);
+      border-radius: 6px 6px 0 0;
+    }
+
+    .big-label {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 78%;
+      background: linear-gradient(180deg, #F5EDE0 0%, #E8DCC0 100%);
+      border-radius: 4px;
+      padding: 1.8rem 1.2rem;
+      text-align: center;
+    }
+
+    .big-label .l-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      color: #1A2535;
+      display: block;
+    }
+
+    .big-label .l-jp {
+      font-family: 'Hiragino Mincho ProN','Yu Mincho',serif;
+      font-size: 0.72rem;
+      color: #3D3020;
+      letter-spacing: 0.2em;
+      display: block;
+      margin: 0.35rem 0 0.7rem;
+    }
+
+    .big-label .l-tagline {
+      font-size: 0.52rem;
+      color: #5A4E38;
+      line-height: 1.6;
+      letter-spacing: 0.05em;
+      display: block;
+    }
+
+    .big-label .l-count {
+      font-size: 0.55rem;
+      color: #7A6248;
+      letter-spacing: 0.1em;
+      display: block;
+      margin-top: 1rem;
+      text-transform: uppercase;
+    }
+
+    .capsules-display {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+    }
+
+    .cap-pill {
+      width: 20px;
+      height: 52px;
+      background: linear-gradient(160deg, #3A5F9F 0%, #1E3A6B 60%, #0F2040 100%);
+      border-radius: 10px;
+      box-shadow: 2px 6px 16px rgba(30,58,107,0.35);
+    }
+
+    .cap-pill:nth-child(1) { transform: rotate(-12deg) translateY(4px); }
+    .cap-pill:nth-child(3) { transform: rotate(12deg) translateY(4px); }
+
+    .product-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      justify-content: center;
+    }
+
+    .badge {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 0.35rem 0.9rem;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .badge::before {
+      content: '✓';
+      color: var(--brown);
+      font-size: 0.65rem;
+      font-weight: 600;
+    }
+
+    /* Right: product info */
+    .product-info-panel {
+      padding-top: 1rem;
+    }
+
+    .product-info-panel .category {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--brown);
+      margin-bottom: 0.8rem;
+    }
+
+    .product-info-panel h1 {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      margin-bottom: 0.3rem;
+    }
+
+    .product-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-style: italic;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+    }
+
+    .product-jp {
+      font-family: 'Hiragino Mincho ProN','Yu Mincho',serif;
+      font-size: 0.85rem;
+      color: var(--brown-light);
+      letter-spacing: 0.3em;
+      margin-bottom: 2.5rem;
+    }
+
+    .stars {
+      color: var(--brown);
+      font-size: 0.9rem;
+      letter-spacing: 0.12em;
+      margin-bottom: 2rem;
+    }
+
+    .stars span {
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-family: 'Inter', sans-serif;
+      margin-left: 0.5rem;
+    }
+
+    /* Price + CTA */
+    .price-section {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 1rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .price-big {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem;
+      color: var(--navy);
+      line-height: 1;
+    }
+
+    .price-unit {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+    }
+
+    .price-note {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .qty-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .qty-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+    }
+
+    .qty-selector {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .qty-btn {
+      width: 36px;
+      height: 36px;
+      background: var(--cream);
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+
+    .qty-btn:hover { background: var(--cream-dark); }
+
+    .qty-num {
+      width: 40px;
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--navy);
+      border: none;
+      background: var(--white);
+      pointer-events: none;
+    }
+
+    .cta-add {
+      width: 100%;
+      display: block;
+      text-align: center;
+      margin-bottom: 0.8rem;
+      font-size: 0.82rem;
+    }
+
+    /* Benefits list */
+    .benefit-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.8rem;
+      margin: 2rem 0;
+    }
+
+    .benefit-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .benefit-item .b-icon {
+      width: 28px;
+      height: 28px;
+      background: var(--cream);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      flex-shrink: 0;
+    }
+
+    /* ── Composition ─────────────────────────── */
+    .composition {
+      background: var(--white);
+      padding: 6rem 0;
+    }
+
+    .comp-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .comp-card {
+      background: var(--white);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      transition: background var(--transition);
+    }
+
+    .comp-card:hover { background: var(--cream); }
+
+    .comp-molecule {
+      font-size: 2rem;
+      margin-bottom: 0.8rem;
+      display: block;
+    }
+
+    .comp-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      color: var(--navy);
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+
+    .comp-dose {
+      font-size: 0.72rem;
+      color: var(--brown);
+      letter-spacing: 0.1em;
+      display: block;
+      margin-bottom: 0.8rem;
+    }
+
+    .comp-desc {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ── Mechanism detail ───────────────────── */
+    .mechanism-detail {
+      padding: 6rem 0;
+      background: var(--cream);
+    }
+
+    .mechanism-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .mechanism-table th {
+      text-align: left;
+      padding: 1rem 1.5rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mechanism-table td {
+      padding: 1.2rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      background: var(--cream);
+      vertical-align: top;
+    }
+
+    .mechanism-table td:first-child {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      color: var(--navy);
+      white-space: nowrap;
+    }
+
+    .mechanism-table tr:hover td { background: var(--cream-dark); }
+
+    .action-tag {
+      display: inline-block;
+      background: var(--navy);
+      color: var(--cream);
+      font-size: 0.62rem;
+      letter-spacing: 0.12em;
+      padding: 0.2rem 0.5rem;
+      border-radius: 2px;
+      text-transform: uppercase;
+      margin-left: 0.5rem;
+    }
+
+    /* ── Usage ───────────────────────────────── */
+    .usage {
+      padding: 6rem 0;
+      background: var(--navy);
+      color: var(--cream);
+    }
+
+    .usage h2 { color: var(--cream); }
+    .usage-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 4rem;
+    }
+
+    .usage-card {
+      background: rgba(244,239,230,0.05);
+      border: 1px solid rgba(244,239,230,0.1);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+    }
+
+    .usage-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem;
+      color: rgba(244,239,230,0.15);
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+
+    .usage-card h4 {
+      font-family: 'Cormorant Garamond', serif;
+      color: var(--cream);
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .usage-card p {
+      color: rgba(244,239,230,0.55);
+      font-size: 0.88rem;
+    }
+
+    /* ── FAQ ─────────────────────────────────── */
+    .faq {
+      padding: 6rem 0;
+      background: var(--cream);
+    }
+
+    .faq-content {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    /* ── Order ───────────────────────────────── */
+    #commander {
+      padding: 7rem 0;
+      background: linear-gradient(135deg, #1A2535 0%, #2D4A6B 100%);
+      text-align: center;
+    }
+
+    #commander h2 { color: var(--cream); }
+    #commander p  { color: rgba(244,239,230,0.6); margin-bottom: 3rem; }
+
+    .order-card {
+      max-width: 480px;
+      margin: 0 auto;
+      background: rgba(244,239,230,0.06);
+      border: 1px solid rgba(244,239,230,0.12);
+      border-radius: var(--radius);
+      padding: 3rem;
+      text-align: left;
+    }
+
+    .order-card .o-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.5rem;
+      color: var(--cream);
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+
+    .order-card .o-sub {
+      color: rgba(244,239,230,0.5);
+      font-size: 0.8rem;
+      margin-bottom: 2rem;
+    }
+
+    .order-perks {
+      list-style: none;
+      margin-bottom: 2.5rem;
+    }
+
+    .order-perks li {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      color: rgba(244,239,230,0.65);
+      font-size: 0.88rem;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid rgba(244,239,230,0.07);
+    }
+
+    .order-perks li::before { content: '✓'; color: var(--brown-light); }
+
+    /* ── Responsive ───────────────────────────── */
+    @media (max-width: 900px) {
+      .product-hero-grid { grid-template-columns: 1fr; }
+      .product-visual { position: static; }
+      .comp-grid { grid-template-columns: 1fr 1fr; }
+      .usage-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .comp-grid { grid-template-columns: 1fr; }
+      .benefit-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Navigation ─────────────────────────────── -->
+<nav>
+  <a href="index.html" class="nav-logo">
+    NEMURI
+    <span>夜の静けさへ</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="produit.html">Produit</a></li>
+    <li><a href="science.html">La Science</a></li>
+    <li><a href="histoire.html">Notre Histoire</a></li>
+    <li><a href="#commander" class="nav-cta">Commander</a></li>
+  </ul>
+  <button class="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ── Product Hero ───────────────────────────── -->
+<section class="product-hero">
+  <div class="container">
+    <div class="product-hero-grid">
+
+      <!-- Left -->
+      <div class="product-visual">
+        <div class="big-bottle">
+          <div class="big-bottle-cap"></div>
+          <div class="big-label">
+            <span class="l-name">NEMURI</span>
+            <span class="l-jp">夜の静けさへ</span>
+            <span class="l-tagline">Formule inspirée des rituels japonais<br>Sommeil profond · Esprit apaisé<br>Récupération nerveuse</span>
+            <span class="l-count">60 Gélules Végétales<br>Complément alimentaire</span>
+          </div>
+        </div>
+        <div class="capsules-display">
+          <div class="cap-pill"></div>
+          <div class="cap-pill"></div>
+          <div class="cap-pill"></div>
+        </div>
+        <div class="product-badges">
+          <span class="badge">Sans mélatonine</span>
+          <span class="badge">Sans dépendance</span>
+          <span class="badge">Végétal</span>
+          <span class="badge">Sans effet rebond</span>
+          <span class="badge">60 gélules</span>
+        </div>
+      </div>
+
+      <!-- Right -->
+      <div class="product-info-panel">
+        <p class="category">Complément alimentaire · Sommeil & Stress</p>
+        <h1>NEMURI</h1>
+        <p class="product-tagline">Formule sommeil & stress de nouvelle génération</p>
+        <p class="product-jp">夜の静けさへ — Vers la tranquillité de la nuit</p>
+        <p class="stars">★★★★★ <span>4,9/5 — 47 avis</span></p>
+
+        <!-- Price section -->
+        <div class="price-section">
+          <div class="price-row">
+            <span class="price-big">49,90€</span>
+            <span class="price-unit">/ flacon · 30 jours</span>
+          </div>
+          <p class="price-note">Cure recommandée : 1 à 3 mois · Livraison offerte dès 60€</p>
+          <div class="qty-row">
+            <span class="qty-label">Quantité</span>
+            <div class="qty-selector">
+              <button class="qty-btn" id="qty-minus">−</button>
+              <span class="qty-num" id="qty-val">1</span>
+              <button class="qty-btn" id="qty-plus">+</button>
+            </div>
+          </div>
+          <a href="#commander" class="btn btn-primary cta-add">Ajouter au panier</a>
+          <a href="#commander" class="btn btn-outline cta-add" style="margin-top:0.5rem">Commander maintenant</a>
+        </div>
+
+        <div class="benefit-grid">
+          <div class="benefit-item">
+            <div class="b-icon">🧠</div>
+            Calme mental rapide
+          </div>
+          <div class="benefit-item">
+            <div class="b-icon">🌙</div>
+            Sommeil profond
+          </div>
+          <div class="benefit-item">
+            <div class="b-icon">💪</div>
+            Détente musculaire
+          </div>
+          <div class="benefit-item">
+            <div class="b-icon">⚡</div>
+            Récupération nerveuse
+          </div>
+          <div class="benefit-item">
+            <div class="b-icon">📉</div>
+            Baisse du cortisol
+          </div>
+          <div class="benefit-item">
+            <div class="b-icon">🌿</div>
+            100% végétal
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Composition ────────────────────────────── -->
+<section class="composition">
+  <div class="container">
+    <div class="section-header">
+      <p class="tag">Ce qu'il y a à l'intérieur</p>
+      <div class="divider divider-center"></div>
+      <h2>5 actifs. Une synergie.</h2>
+      <p>Chaque ingrédient a été sélectionné pour son mécanisme d'action précis et sa complémentarité avec les autres.</p>
+    </div>
+    <div class="comp-grid">
+      <div class="comp-card">
+        <span class="comp-molecule">🍵</span>
+        <span class="comp-name">L-Théanine</span>
+        <span class="comp-dose">200 mg</span>
+        <p class="comp-desc">Active les ondes alpha, augmente GABA, induit un état de calme alerte en 30–45 min. Sans somnolence.</p>
+      </div>
+      <div class="comp-card">
+        <span class="comp-molecule">⚡</span>
+        <span class="comp-name">Magnésium Bisglycinate</span>
+        <span class="comp-dose">714 mg → 100 mg élément</span>
+        <p class="comp-desc">Régule NMDA/GABA, calme l'excitabilité neuronale, libère les tensions musculaires. Forme bisglycinate = absorption maximale.</p>
+      </div>
+      <div class="comp-card">
+        <span class="comp-molecule">🍄</span>
+        <span class="comp-name">Reishi 10:1</span>
+        <span class="comp-dose">300 mg (30% β-glucanes)</span>
+        <p class="comp-desc">Module GABA et sérotonine. Améliore le sommeil profond, réduit le stress chronique. Action en fond, long terme.</p>
+      </div>
+      <div class="comp-card">
+        <span class="comp-molecule">🌿</span>
+        <span class="comp-name">Ashwagandha KSM-66</span>
+        <span class="comp-dose">200 mg</span>
+        <p class="comp-desc">Adaptogène de référence. Abaisse le cortisol, améliore la qualité du sommeil. Extrait le plus étudié du marché.</p>
+      </div>
+      <div class="comp-card">
+        <span class="comp-molecule">🔬</span>
+        <span class="comp-name">Vitamine B6 (P5P)</span>
+        <span class="comp-dose">1,4 mg</span>
+        <p class="comp-desc">Cofacteur neurochimique clé. Facilite la synthèse de GABA et de sérotonine. Forme P5P = biodisponibilité directe.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Mechanism Table ────────────────────────── -->
+<section class="mechanism-detail">
+  <div class="container">
+    <div class="section-header">
+      <p class="tag">Mécanismes d'action</p>
+      <div class="divider divider-center"></div>
+      <h2>Comment ça fonctionne</h2>
+    </div>
+    <div style="overflow-x:auto;">
+      <table class="mechanism-table">
+        <thead>
+          <tr>
+            <th>Actif</th>
+            <th>Mécanisme</th>
+            <th>Effet observé</th>
+            <th>Délai</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>L-Théanine <span class="action-tag">Rapide</span></td>
+            <td>↑ GABA · ↓ Glutamate · Ondes alpha</td>
+            <td>Calme mental sans sédation · Anxiété réduite</td>
+            <td>30–45 min</td>
+          </tr>
+          <tr>
+            <td>Magnésium Bisglycinate <span class="action-tag">Rapide</span></td>
+            <td>Régulation NMDA/GABA · Détente neuromusculaire</td>
+            <td>Tensions libérées · Système nerveux stabilisé</td>
+            <td>1–2h</td>
+          </tr>
+          <tr>
+            <td>Vitamine B6 P5P <span class="action-tag">Rapide</span></td>
+            <td>Cofacteur GABA · Synthèse sérotonine</td>
+            <td>Potentialise L-théanine et Mg</td>
+            <td>30–60 min</td>
+          </tr>
+          <tr>
+            <td>Ashwagandha KSM-66 <span class="action-tag">Moyen terme</span></td>
+            <td>Adaptogène axe HPA · ↓ Cortisol</td>
+            <td>Stress de fond réduit · Sommeil amélioré</td>
+            <td>1–3 semaines</td>
+          </tr>
+          <tr>
+            <td>Reishi 10:1 <span class="action-tag">Long terme</span></td>
+            <td>Modulation GABA + Sérotonine · Immunomodulateur</td>
+            <td>Sommeil profond · Récupération structurelle</td>
+            <td>3–8 semaines</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ── Usage ──────────────────────────────────── -->
+<section class="usage">
+  <div class="container">
+    <div class="section-header">
+      <p class="tag" style="color:var(--brown-light)">Mode d'emploi</p>
+      <div class="divider divider-center"></div>
+      <h2>Posologie & Sécurité</h2>
+    </div>
+    <div class="usage-grid">
+      <div class="usage-card">
+        <div class="usage-num">2</div>
+        <h4>2 gélules le soir</h4>
+        <p>30 à 45 minutes avant le coucher. Avec un grand verre d'eau. La régularité est la clé de l'efficacité.</p>
+      </div>
+      <div class="usage-card">
+        <div class="usage-num">30–90</div>
+        <h4>Cure de 1 à 3 mois</h4>
+        <p>Peut être pris en continu. Les effets s'amplifient sur la durée grâce au Reishi et à l'Ashwagandha.</p>
+      </div>
+      <div class="usage-card">
+        <div class="usage-num">0</div>
+        <h4>Zéro dépendance</h4>
+        <p>Pas de mélatonine, pas d'accoutumance, pas de sédation diurne, pas d'effet rebond à l'arrêt.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FAQ ────────────────────────────────────── -->
+<section class="faq">
+  <div class="container">
+    <div class="section-header">
+      <p class="tag">Questions fréquentes</p>
+      <div class="divider divider-center"></div>
+      <h2>FAQ</h2>
+    </div>
+    <div class="faq-content">
+      <div class="accordion-item">
+        <button class="accordion-trigger" aria-expanded="false">
+          Pourquoi Nemuri ne contient pas de mélatonine ?
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <div class="accordion-body">
+          <p>La mélatonine est une hormone. Utilisée régulièrement, elle peut réduire la production naturelle du corps. Nemuri préfère agir sur les mécanismes en amont — stress, cortisol, neurotransmetteurs — pour que votre sommeil reste naturel et indépendant.</p>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-trigger" aria-expanded="false">
+          Quand vais-je ressentir les premiers effets ?
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <div class="accordion-body">
+          <p>La L-théanine et le magnésium agissent en 30 à 45 minutes. Après 1 à 2 semaines, l'ashwagandha commence à abaisser le cortisol. Le Reishi produit ses effets les plus profonds après 3 à 8 semaines de cure régulière.</p>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-trigger" aria-expanded="false">
+          Puis-je le prendre avec de l'alcool léger ?
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <div class="accordion-body">
+          <p>Il n'y a pas d'interaction majeure avec un verre de vin occasionnel aux doses utilisées. L'alcool reste cependant un perturbateur du sommeil profond — pour un bénéfice maximal, limitez-le.</p>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-trigger" aria-expanded="false">
+          Que se passe-t-il à l'arrêt de la cure ?
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <div class="accordion-body">
+          <p>Aucun effet de rebond. Aucune dépendance. Les améliorations obtenues sur la gestion du stress et la qualité du sommeil tendent à se maintenir, surtout après une cure de 3 mois.</p>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-trigger" aria-expanded="false">
+          Est-ce compatible avec d'autres compléments ?
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <div class="accordion-body">
+          <p>Oui, dans la majorité des cas. Si vous suivez un traitement médical, consultez votre médecin. En cas de doute, nous restons disponibles pour vous conseiller.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Order section ──────────────────────────── -->
+<section id="commander">
+  <div class="container">
+    <p class="tag" style="color:var(--brown-light); margin-bottom:1rem; display:block; text-align:center;">Commander</p>
+    <h2>Commencez votre cure ce soir.</h2>
+    <p>Livraison en 2–3 jours ouvrés · Satisfait ou remboursé 30 jours</p>
+    <div class="order-card">
+      <div class="o-price">49,90€</div>
+      <p class="o-sub">1 flacon · 60 gélules · 30 jours</p>
+      <ul class="order-perks">
+        <li>5 actifs synergiques dosés avec précision</li>
+        <li>60 gélules végétales</li>
+        <li>Sans mélatonine · Sans dépendance</li>
+        <li>Livraison offerte dès 2 flacons</li>
+        <li>Satisfait ou remboursé sous 30 jours</li>
+        <li>Paiement 100% sécurisé</li>
+      </ul>
+      <a href="#" class="btn btn-brown" style="width:100%; display:block; text-align:center; font-size:0.85rem; padding:1.1rem 2rem;">Commander maintenant</a>
+      <p style="text-align:center; font-size:0.72rem; color:rgba(244,239,230,0.4); margin-top:1rem;">Complément alimentaire — Ne se substitue pas à un traitement médical.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── Footer ─────────────────────────────────── -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">NEMURI</div>
+        <p style="margin-top:1rem; max-width:300px;">Compléments alimentaires inspirés des rituels japonais, formulés à partir de la science.</p>
+      </div>
+      <div>
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="produit.html">Le produit</a></li>
+          <li><a href="science.html">La science</a></li>
+          <li><a href="histoire.html">Notre histoire</a></li>
+          <li><a href="#commander">Commander</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Informations</h4>
+        <ul>
+          <li><a href="#">Mentions légales</a></li>
+          <li><a href="#">CGV</a></li>
+          <li><a href="#">Politique de confidentialité</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Nemuri. Tous droits réservés.</span>
+      <span class="jp" style="font-size:0.75rem; color:rgba(244,239,230,0.25);">夜の静けさへ</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Quantity selector
+  let qty = 1;
+  document.getElementById('qty-plus').addEventListener('click', () => {
+    qty = Math.min(qty + 1, 6);
+    document.getElementById('qty-val').textContent = qty;
+  });
+  document.getElementById('qty-minus').addEventListener('click', () => {
+    qty = Math.max(qty - 1, 1);
+    document.getElementById('qty-val').textContent = qty;
+  });
+
+  // Accordion
+  document.querySelectorAll('.accordion-trigger').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      document.querySelectorAll('.accordion-trigger').forEach(b => {
+        b.setAttribute('aria-expanded', 'false');
+        b.nextElementSibling.classList.remove('open');
+      });
+      if (!expanded) {
+        btn.setAttribute('aria-expanded', 'true');
+        btn.nextElementSibling.classList.add('open');
+      }
+    });
+  });
+</script>
+</body>
+</html>
